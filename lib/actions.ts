@@ -104,7 +104,12 @@ export async function registerAction(formData: FormData) {
       await setFlash("danger", "That username is already in use. Please choose another.");
       redirect("/register");
     }
-    throw error;
+    console.error("registerAction failed", error);
+    await setFlash(
+      "danger",
+      "Registration could not be saved. Check that DATABASE_URL uses the Supabase Transaction pooler (port 6543).",
+    );
+    redirect("/register");
   }
 
   await setFlash("success", "Registration submitted. Your account is pending administrator approval.");

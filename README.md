@@ -32,9 +32,10 @@ Copy [`.env.example`](.env.example) to `.env.local` for local development:
 ## Database setup (Supabase)
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **Project Settings → Database** and copy the **pooler** connection string.
-3. Put it in `DATABASE_URL` (and URL-encode special characters in the password).
-4. Optionally run [`supabase/migrations/20260318_init.sql`](supabase/migrations/20260318_init.sql) in the SQL Editor. The app also creates the tables and seeds the first admin on first request when they are missing.
+2. Click **Connect** in the project header → copy the **Transaction pooler** URI (port **6543**, host `*.pooler.supabase.com`, user `postgres.<project-ref>`).
+3. Put it in `DATABASE_URL` (URL-encode special characters in the password, e.g. `@` → `%40`).
+4. Do **not** use the direct `db.<project>.supabase.co:5432` URL on Vercel — that host is IPv6-only and causes `ENOTFOUND` / server errors.
+5. Optionally run [`supabase/migrations/20260318_init.sql`](supabase/migrations/20260318_init.sql) in the SQL Editor. The app also creates the tables and seeds the first admin on first request when they are missing.
 
 ## Run it locally
 

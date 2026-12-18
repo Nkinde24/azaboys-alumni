@@ -96,8 +96,19 @@ export async function ready() {
   if (!globalForSql.azaboysReady) {
     globalForSql.azaboysReady = (async () => {
       const sql = getSql();
-      await ensureSchema(sql);
-      await ensureAdmin(sql);
+      try {
+        await ensureSchema(sql);
+        await ensureAdmin(sql);
+      } catch (error) {
+        globalForSql.azaboysReady = undefined;
+        globalForSql.azaboysSql = undefined;
+        try {
+          await sql.end({ timeout: 1 });
+        } catch {
+          /* ignore */
+        }
+        throw error;
+      }
     })();
   }
   await globalForSql.azaboysReady;
