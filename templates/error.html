@@ -1,8 +1,0 @@
-{% extends "base.html" %}{% block title %}{{ code }} · Azaboys Alumni{% endblock %}{% block content %}
-<div class="auth-wrap center"><div class="card card-section text-center" style="width:min(460px,100%)">
-<p class="page-kicker">Something went wrong</p>
-<h1 class="display-4 mb-2">{{ code }}</h1>
-<p class="text-secondary">{{ message }}</p>
-<a class="btn btn-primary" href="{{ url_for('dashboard') if logged_user else url_for('login') }}">{{ 'Back to dashboard' if logged_user else 'Back to sign in' }}</a>
-</div></div>
-{% endblock %}
