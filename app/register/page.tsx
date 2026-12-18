@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { registerAction } from "@/lib/actions";
 import { AlumniFields } from "@/components/AlumniFields";
+import { PasswordInput } from "@/components/PasswordInput";
+import { registerAction } from "@/lib/actions";
 
 export const metadata: Metadata = { title: "Register" };
 
@@ -29,7 +30,7 @@ export default function RegisterPage() {
             <label className="form-label" htmlFor="password">
               Password *
             </label>
-            <input className="form-control" id="password" type="password" name="password" required minLength={10} autoComplete="new-password" />
+            <PasswordInput id="password" name="password" required minLength={10} autoComplete="new-password" />
             <p className="help-note">At least 10 characters.</p>
           </div>
           <div className="span-all gap">

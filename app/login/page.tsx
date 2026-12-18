@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { PasswordInput } from "@/components/PasswordInput";
 import { loginAction } from "@/lib/actions";
 import { currentUser } from "@/lib/auth";
 
@@ -27,7 +28,7 @@ export default async function LoginPage() {
             <label className="form-label" htmlFor="password">
               Password
             </label>
-            <input className="form-control" id="password" type="password" name="password" required autoComplete="current-password" />
+            <PasswordInput id="password" name="password" required autoComplete="current-password" />
           </div>
           <button className="btn btn-primary w-100" type="submit">
             Sign in

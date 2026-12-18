@@ -193,6 +193,26 @@ footer {
 textarea.form-control { min-height: 96px; resize: vertical; }
 select.form-control { appearance: auto; }
 .form-control:focus { border-color: #8eafd4; box-shadow: 0 0 0 0.2rem rgba(22, 50, 79, 0.12); outline: none; }
+
+.password-field { position: relative; }
+.password-field .form-control { padding-right: 2.85rem; }
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+}
+.password-toggle:hover { color: var(--navy); background: var(--navy-soft); }
 .help-note { color: var(--muted); font-size: 0.88rem; margin: 0.45rem 0 0; }
 .btn {
   display: inline-flex;

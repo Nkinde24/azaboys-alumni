@@ -1,11 +1,7 @@
-.venv/
-__pycache__/
-*.pyc
-backups/
 .env
 .env.local
 .session-secret
-*.db
 node_modules/
 .next/
+tsconfig.tsbuildinfo
 
