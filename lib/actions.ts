@@ -16,6 +16,15 @@ function text(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
 }
 
+function readChildren(formData: FormData) {
+  const fromFields = formData
+    .getAll("child_name")
+    .map((value) => String(value).trim())
+    .filter(Boolean);
+  if (fromFields.length > 0) return fromFields.join("\n");
+  return String(formData.get("children") ?? "");
+}
+
 function readProfile(formData: FormData) {
   const gender = text(formData, "gender");
   return {
@@ -28,7 +37,7 @@ function readProfile(formData: FormData) {
     father_name: text(formData, "father_name"),
     mother_name: text(formData, "mother_name"),
     residential_area: text(formData, "residential_area"),
-    children: String(formData.get("children") ?? ""),
+    children: readChildren(formData),
   };
 }
 

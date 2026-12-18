@@ -1,3 +1,5 @@
+import { ChildrenFields } from "@/components/ChildrenFields";
+
 const GENDERS = ["Male", "Female", "Other"] as const;
 
 type Values = {
@@ -80,19 +82,7 @@ export function AlumniFields({ values, childrenText = "" }: { values?: Values; c
       <Field id="mother_name" label="Mother's name">
         <input className="form-control" id="mother_name" name="mother_name" defaultValue={value.mother_name ?? ""} />
       </Field>
-      <div className="span-all">
-        <label className="form-label" htmlFor="children">
-          Child names
-        </label>
-        <textarea
-          className="form-control"
-          id="children"
-          name="children"
-          rows={3}
-          placeholder="Optional. Enter one name per line."
-          defaultValue={childrenText}
-        />
-      </div>
+      <ChildrenFields childrenText={childrenText} />
     </>
   );
 }

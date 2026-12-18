@@ -11,11 +11,20 @@ export default async function DashboardPage() {
   const user = await requireUser();
   const stats = await dashboardStats();
   const recent = user.role === "admin" ? await recentAlumni() : [];
+  const isAdmin = user.role === "admin";
   const cards = [
-    ["Approved alumni", stats.total],
-    ["Waiting for approval", stats.pending],
-    ["Male members", stats.male],
-    ["Female members", stats.female],
+    {
+      label: "Approved alumni",
+      value: stats.total,
+      href: isAdmin ? "/admin/members?status=Approved" : null,
+    },
+    {
+      label: "Waiting for approval",
+      value: stats.pending,
+      href: isAdmin ? "/admin/members?status=Pending" : null,
+    },
+    { label: "Male members", value: stats.male, href: null },
+    { label: "Female members", value: stats.female, href: null },
   ] as const;
 
   return (
@@ -26,7 +35,7 @@ export default async function DashboardPage() {
           <h1>Dashboard</h1>
           <p>A snapshot of Azaboys Alumni membership.</p>
         </div>
-        {user.role === "admin" && (
+        {isAdmin && (
           <div className="toolbar">
             <a className="btn btn-outline" href="/reports/export.csv">
               Download CSV
@@ -41,15 +50,22 @@ export default async function DashboardPage() {
         )}
       </div>
       <div className="stats">
-        {cards.map(([label, value]) => (
-          <article key={label} className="card stat-card">
-            <div className="stat-label">{label}</div>
-            <div className="stat-value">{value}</div>
-          </article>
-        ))}
+        {cards.map((card) =>
+          card.href ? (
+            <Link key={card.label} href={card.href} className="card stat-card stat-card-link">
+              <div className="stat-label">{card.label}</div>
+              <div className="stat-value">{card.value}</div>
+            </Link>
+          ) : (
+            <article key={card.label} className="card stat-card">
+              <div className="stat-label">{card.label}</div>
+              <div className="stat-value">{card.value}</div>
+            </article>
+          ),
+        )}
       </div>
       <DashboardCharts male={stats.male} female={stats.female} areas={stats.areas} />
-      {user.role === "admin" ? (
+      {isAdmin ? (
         <section className="card card-section" style={{ marginTop: "1rem" }}>
           <div className="page-head" style={{ marginBottom: "0.6rem" }}>
             <h2 style={{ margin: 0 }}>Latest registrations</h2>
@@ -75,13 +91,25 @@ export default async function DashboardPage() {
                   </tr>
                 ) : (
                   recent.map((row) => (
-                    <tr key={row.alumni_id}>
-                      <td data-label="Membership no.">{row.membership_no || "—"}</td>
-                      <td data-label="Name">{fullName(row)}</td>
-                      <td data-label="Gender">{row.gender}</td>
-                      <td data-label="Residential area">{row.residential_area || "—"}</td>
+                    <tr key={row.alumni_id} className="row-link">
+                      <td data-label="Membership no.">
+                        <Link href={`/admin/members/${row.alumni_id}`}>{row.membership_no || "—"}</Link>
+                      </td>
+                      <td data-label="Name">
+                        <Link href={`/admin/members/${row.alumni_id}`}>
+                          <strong>{fullName(row)}</strong>
+                        </Link>
+                      </td>
+                      <td data-label="Gender">
+                        <Link href={`/admin/members/${row.alumni_id}`}>{row.gender}</Link>
+                      </td>
+                      <td data-label="Residential area">
+                        <Link href={`/admin/members/${row.alumni_id}`}>{row.residential_area || "—"}</Link>
+                      </td>
                       <td data-label="Status">
-                        <StatusPill status={row.status} />
+                        <Link href={`/admin/members/${row.alumni_id}`}>
+                          <StatusPill status={row.status} />
+                        </Link>
                       </td>
                     </tr>
                   ))
