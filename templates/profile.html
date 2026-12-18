@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}My profile · Azaboys Alumni{% endblock %}{% block content %}
+<div class="page-head">
+<div>
+<p class="page-kicker">{{ record.membership_no or 'Pending membership' }}</p>
+<h1>My profile</h1>
+<p>Status: <span class="status status-{{ record.status|lower }}">{{ record.status }}</span></p>
+</div>
+</div>
+<div class="card card-section">
+<p class="text-secondary">Submit changes here. They stay pending until an administrator approves them.</p>
+<form method="post" class="row g-3">
+<div class="col-12"><div class="section-title">Personal details</div></div>
+{% for key,label,required in [('first_name','First name',True),('middle_name','Middle name',False),('surname','Surname',True),('work','Work',False),('residential_area','Residential area',False)] %}
+<div class="col-md-4"><label class="form-label" for="{{ key }}">{{ label }}{% if required %} *{% endif %}</label><input class="form-control" id="{{ key }}" name="{{ key }}" value="{{ record[key] or '' }}" {% if required %}required{% endif %}></div>
+{% endfor %}
+<div class="col-md-4"><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender" name="gender">{% for g in ['Male','Female','Other'] %}<option {% if record.gender==g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select></div>
+<div class="col-12"><div class="section-title">Family</div></div>
+{% for key,label in [('wife_name','Wife name'),('father_name',"Father's name"),('mother_name',"Mother's name")] %}
+<div class="col-md-4"><label class="form-label" for="{{ key }}">{{ label }}</label><input class="form-control" id="{{ key }}" name="{{ key }}" value="{{ record[key] or '' }}"></div>
+{% endfor %}
+<div class="col-12"><label class="form-label" for="children">Child names</label><textarea class="form-control" id="children" name="children" rows="3" placeholder="One name per line. Leave blank if none.">{{ children }}</textarea></div>
+<div class="col-12"><button class="btn btn-primary">Submit profile changes</button></div>
+</form>
+</div>
+{% endblock %}

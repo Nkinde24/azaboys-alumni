@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% block title %}Dashboard · Azaboys Alumni{% endblock %}{% block content %}
+<div class="page-head">
+<div>
+<p class="page-kicker">Overview</p>
+<h1>Dashboard</h1>
+<p>A snapshot of Azaboys Alumni membership.</p>
+</div>
+{% if logged_user['role']=='admin' %}
+<div class="toolbar">
+<a class="btn btn-outline-primary" href="{{ url_for('export_csv') }}">Download CSV</a>
+<a class="btn btn-outline-primary" href="{{ url_for('export_xlsx') }}">Download Excel</a>
+<a class="btn btn-outline-primary" href="{{ url_for('export_pdf') }}">Download PDF</a>
+</div>
+{% endif %}
+</div>
+<div class="row g-3 mb-3">
+{% for label,value in [('Approved alumni',stats.total),('Waiting for approval',stats.pending),('Male members',stats.male),('Female members',stats.female)] %}
+<div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="stat-label">{{ label }}</div><div class="stat-value">{{ value }}</div></div></div>
+{% endfor %}
+</div>
+<div class="row g-3">
+<div class="col-lg-5"><div class="card card-section h-100"><h3>Gender</h3><canvas id="genderChart" height="220"></canvas></div></div>
+<div class="col-lg-7"><div class="card card-section h-100"><h3>Members by area</h3><canvas id="areaChart" height="220"></canvas></div></div>
+</div>
+{% if logged_user['role']=='admin' %}
+<div class="card card-section mt-3">
+<div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-2"><h3 class="mb-0">Latest registrations</h3><a href="{{ url_for('admin_members',status='All') }}">Manage members</a></div>
+<div class="table-wrap"><table class="table table-hover align-middle"><thead><tr><th>Membership no.</th><th>Name</th><th>Gender</th><th>Residential area</th><th>Status</th></tr></thead><tbody>
+{% for r in recent %}
+<tr>
+<td>{{ r.membership_no or '—' }}</td>
+<td>{{ r.first_name }} {{ r.middle_name or '' }} {{ r.surname }}</td>
+<td>{{ r.gender }}</td>
+<td>{{ r.residential_area or '—' }}</td>
+<td><span class="status status-{{ r.status|lower }}">{{ r.status }}</span></td>
+</tr>
+{% else %}
+<tr><td colspan="5" class="text-center text-secondary py-4">No registrations yet.</td></tr>
+{% endfor %}
+</tbody></table></div>
+</div>
+{% else %}
+<div class="callout mt-3">
+<h3>Your membership</h3>
+<p class="mb-3">Open your profile to request an update. An administrator reviews every change before it is published.</p>
+<a class="btn btn-primary" href="{{ url_for('profile') }}">Open my profile</a>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const navy="#16324f", gold="#c4892a", ink="#5d6b80";
+Chart.defaults.font.family="Manrope, sans-serif";
+Chart.defaults.color=ink;
+new Chart(document.getElementById("genderChart"),{
+  type:"doughnut",
+  data:{labels:["Male","Female"],datasets:[{data:[{{ stats.male }},{{ stats.female }}],backgroundColor:[navy,gold],borderWidth:0,hoverOffset:6}]},
+  options:{responsive:true,cutout:"68%",plugins:{legend:{position:"bottom"}}}
+});
+new Chart(document.getElementById("areaChart"),{
+  type:"bar",
+  data:{labels:[{% for a in stats.areas %}{{ a.area|tojson }},{% endfor %}],datasets:[{label:"Members",data:[{% for a in stats.areas %}{{ a.total }},{% endfor %}],backgroundColor:navy,borderRadius:8,maxBarThickness:36}]},
+  options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0},grid:{color:"#eef2f6"}},x:{grid:{display:false}}}}
+});
+</script>
+{% endblock %}

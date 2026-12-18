@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Sign in · Azaboys Alumni{% endblock %}{% block content %}
+<div class="auth-wrap center"><div class="auth-card card card-section">
+<div class="auth-intro">
+<p class="page-kicker">Member sign in</p>
+<h1>Welcome back</h1>
+<p>Use your alumni account to open the directory and your profile.</p>
+</div>
+<form method="post">
+<label class="form-label" for="username">Username</label>
+<input class="form-control mb-3" id="username" name="username" required autofocus autocomplete="username">
+<label class="form-label" for="password">Password</label>
+<input class="form-control mb-3" id="password" type="password" name="password" required autocomplete="current-password">
+<button class="btn btn-primary w-100">Sign in</button>
+</form>
+<p class="help-note mb-0">New member? <a href="{{ url_for('register') }}">Submit an alumni registration</a></p>
+</div></div>
+{% endblock %}
